@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import xyz.fftech.unsupported.compat.CommandCompat;
 import xyz.fftech.unsupported.support.BlockUpdateHooks;
 import xyz.fftech.unsupported.support.SupportScanResult;
 
@@ -38,27 +39,27 @@ public class UnsupportedMod implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(
                 Commands.literal("weight")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                    .then(Commands.argument("block", BlockStateArgument.block(registryAccess))
+                    .requires(Commands.hasPermission(CommandCompat.GAMEMASTERS))
+                    .then(Commands.argument("block", CommandCompat.blockArgument(registryAccess))
                         .executes(context -> reportWeight(context.getSource(), BlockStateArgument.getBlock(context, "block")))
                     )
             );
 
             dispatcher.register(
                 Commands.literal("unsupported")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .requires(Commands.hasPermission(CommandCompat.GAMEMASTERS))
                     .then(Commands.literal("weight")
-                        .then(Commands.argument("block", BlockStateArgument.block(registryAccess))
+                        .then(Commands.argument("block", CommandCompat.blockArgument(registryAccess))
                             .executes(context -> reportWeight(context.getSource(), BlockStateArgument.getBlock(context, "block")))
                         )
                     )
                     .then(Commands.literal("strength")
-                        .then(Commands.argument("block", BlockStateArgument.block(registryAccess))
+                        .then(Commands.argument("block", CommandCompat.blockArgument(registryAccess))
                             .executes(context -> reportStrength(context.getSource(), BlockStateArgument.getBlock(context, "block")))
                         )
                     )
                     .then(Commands.literal("scan")
-                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .then(Commands.argument("pos", CommandCompat.blockPosArgument())
                             .executes(context -> {
                                 ServerLevel level = context.getSource().getLevel();
                                 BlockPos pos = BlockPosArgument.getLoadedBlockPos(context, "pos");
