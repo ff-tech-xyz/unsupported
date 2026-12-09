@@ -1,6 +1,8 @@
 # Unsupported
 
-Unsupported is a PyreHaven Fabric server mod for Minecraft 26.2 that makes building care about structural support and block weight.
+Unsupported is a PyreHaven Fabric server mod for Minecraft 26.1 to 26.4 (Fabric) that makes building care about structural support and block weight.
+
+One jar runs on Minecraft 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4 with Fabric Loader 0.19.3+ and Fabric API 0.145.1+. It is compiled against 26.2; `./gradlew linkCheck -PmcJars=<folder of official client jars>` checks that the built jar still links on every version listed in `supported_minecraft` in `gradle.properties`.
 
 The goal is simple: heavy blocks should need sensible supports. A stone bridge, a copper tower, or a pile of anvils should not all behave like weightless decorations forever.
 
