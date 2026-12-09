@@ -85,3 +85,29 @@ publishing {
 		mavenLocal()
 	}
 }
+
+tasks.register('linkCheck') {
+	group = 'verification'
+	description = 'Proves the remapped mod jar only uses game code that exists in every supported Minecraft version.'
+	dependsOn('remapJar')
+	def jarFile = tasks.named('remapJar').flatMap { it.archiveFile }
+	def folder = providers.gradleProperty('mcJars')
+	def launcher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+	doLast {
+		if (!folder.isPresent()) throw new GradleException('Pass -PmcJars=<folder with the official client jars>')
+		def dir = file(folder.get())
+		def ref = new File(dir, "${minecraft_version}.jar")
+		def failed = []
+		supported_minecraft.split(',').each { mc ->
+			def result = providers.exec {
+				executable = launcher.get().executablePath.asFile
+				args(rootProject.file('tools/LinkCheck.java').path, '--ref', ref.path,
+						'--target', new File(dir, "${mc}.jar").path, '--mod', jarFile.get().asFile.path)
+				ignoreExitValue = true
+			}
+			println "== Minecraft ${mc}\n" + result.standardOutput.asText.get()
+			if (result.result.get().exitValue != 0) failed << mc
+		}
+		if (failed) throw new GradleException("Doesn't link on: ${failed.join(', ')}")
+	}
+}
