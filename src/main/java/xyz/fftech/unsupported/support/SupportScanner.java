@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import xyz.fftech.unsupported.BlockStrengths;
 import xyz.fftech.unsupported.StrengthProfile;
 import xyz.fftech.unsupported.UnsupportedConfig;
+import xyz.fftech.unsupported.compat.BlockStateCompat;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -112,7 +113,7 @@ public final class SupportScanner {
     }
 
     public static boolean isCollapsibleSolid(BlockState state) {
-        return !state.isAir() && !state.liquid() && state.blocksMotion();
+        return !state.isAir() && !state.liquid() && BlockStateCompat.blocksMotion(state);
     }
 
     private boolean distanceTooLarge(BlockPos origin, BlockPos pos) {
